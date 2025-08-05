@@ -1,0 +1,338 @@
+--- 
+import ContactCTA from '../components/ContactCTA.astro';
+import Grid from '../components/Grid.astro';
+import Hero from '../components/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout2.astro';
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const getSortedImages = (dir) => {
+  try {
+    const files = fs
+      .readdirSync(dir)
+      .filter((file) => path.extname(file).toLowerCase() === '.jpg')
+      .sort()
+      .slice(0, 8)
+      .map((file) => `${dir.replace(/^.*?\/assets/, '/assets')}/${file}`);
+    return files;
+  } catch {
+    return [];
+  }
+};
+
+const productImages = getSortedImages('./public/assets/Photo/product');
+const modelImages = getSortedImages('./public/assets/Photo/Model');
+const foodImages = getSortedImages('./public/assets/Photo/food');
+const brandImages = getSortedImages('./public/assets/Photo/brand');
+---
+
+<BaseLayout
+	title="My Work | Jeanine White"
+	description="Learn about Jeanine White's most recent projects"
+>
+	<div class="stack gap-20">
+		<main class="wrapper stack gap-16">
+			<Hero
+				title="Photo Portpolio"
+				align="center"
+			/>
+      <div class="back-button-wrapper">
+      <a href="/" class="back-button theme-aware">Home</a>
+      </div>
+			<section>
+				<h2>Product</h2>
+				<div class="grid-photo-wrapper">
+					<a href="/work/product" class="grid-photo-link" data-label="Product Photo">
+						<Grid variant="photo">
+							<ul class="grid-photos">
+								{
+									productImages.map((src, index) => (
+										<li><img src={src} alt={`Product ${index + 1}`} loading="lazy" /></li>
+									))
+								}
+							</ul>
+						</Grid>
+					</a>
+				</div>
+			</section>
+			<section>
+				<h2>Model</h2>
+				<div class="grid-photo-wrapper">
+					<a href="/work/model" class="grid-photo-link" data-label="Model Photo">
+						<Grid variant="photo">
+							<ul class="grid-photos">
+								{
+									modelImages.map((src, index) => (
+										<li><img src={src} alt={`Model ${index + 1}`} loading="lazy" /></li>
+									))
+								}
+							</ul>
+						</Grid>
+					</a>
+				</div>
+			</section>
+			<section>
+				<h2>Food</h2>
+				<div class="grid-photo-wrapper">
+					<a href="/work/food" class="grid-photo-link" data-label="Food Photo">
+						<Grid variant="photo">
+							<ul class="grid-photos">
+								{
+									foodImages.map((src, index) => (
+										<li><img src={src} alt={`Food ${index + 1}`} loading="lazy" /></li>
+									))
+								}
+							</ul>
+						</Grid>
+					</a>
+				</div>
+			</section>
+			<section>
+				<h2>Living</h2>
+				<div class="grid-photo-wrapper">
+					<a href="/work/living" class="grid-photo-link" data-label="Living Photo">
+						<Grid variant="photo">
+							<ul class="grid-photos">
+								{
+									brandImages.map((src, index) => (
+										<li><img src={src} alt={`Brand ${index + 1}`} loading="lazy" /></li>
+									))
+								}
+							</ul>
+						</Grid>
+					</a>
+				</div>
+			</section>
+		</main>
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+  :root {
+    --button-gradient: linear-gradient(90deg, #6a11cb, #2575fc);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --button-gradient: linear-gradient(90deg, #ffffff, #ccccff);
+    }
+  }
+  ul.grid-photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    place-content: center;
+    place-items: start;
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1440px;
+  }
+
+  @media (max-width: 768px) {
+    .wrapper,
+    main.wrapper,
+    .grid-photo-wrapper {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      box-sizing: border-box;
+      width: 100vw;
+      max-width: 100vw;
+    }
+
+    ul.grid-photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      width: 100vw;
+      max-width: 100vw;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box;
+      overflow: hidden;
+      justify-content: center;
+      align-items: start;
+    }
+    ul.grid-photos li {
+      width: 100% !important;
+      margin: 0 !important;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    ul.grid-photos img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+  }
+
+  ul.grid-photos img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px;
+    max-width: 480px;
+    max-height: 600px;
+  }
+
+  ul.grid-photos li {
+    width: 320px;
+    flex-shrink: 0;
+    /* No fixed height to preserve image aspect-ratio */
+  }
+  ul.grid-photos {
+    justify-content: center;
+    align-items: start;
+    flex-wrap: wrap;
+  }
+
+  section + section {
+    margin-top: 6rem;
+  }
+
+  h2 {
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .grid-hover-label {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  a.grid-photo-link {
+    display: block;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  a.grid-photo-link::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: normal;
+  }
+
+  /* Remove special background for light mode; handled by --button-bg */
+
+  a.grid-photo-link:hover::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+
+  .grid-photo-wrapper {
+    position: relative;
+    display: block;
+  }
+
+  .grid-photo-wrapper:hover .grid-photos {
+    filter: brightness(0.6);
+    transform: scale(1.02);
+    transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  section + section {
+    margin-top: 6rem;
+  }
+
+  h2 {
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .product-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .back-button-wrapper {
+    text-align: center;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .back-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: #000000;
+    color: #ffffff;
+    border-radius: 9999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform 0.2s ease, background 0.3s ease;
+  }
+
+
+  .back-button.theme-aware {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+  }
+
+  .cta-button,
+  .home-button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  :root {
+    --button-bg: #000000;
+    --button-text: #ffffff;
+  }
+
+  :root.theme-dark {
+    --button-bg: #ffffff;
+    --button-text: #000000;
+  }
+  
+  @media (prefers-color-scheme: light) {
+    .back-button {
+      background: #000000;
+      color: #ffffff;
+    }
+  }
+</style>

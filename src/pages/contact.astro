@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../layouts/BaseLayout2.astro';
+import Hero from '../components/Hero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+
+<BaseLayout title="Contact | PEWPEWSTUDIO" description="Reach out to PEWPEWSTUDIO via email or follow on social.">
+  <main class="wrapper about">
+    <div style="display: flex; justify-content: center; margin: 2rem 0;">
+      <a href="/" class="back-button home-button theme-aware">Home</a>
+    </div>
+    <Hero title="Contact" />
+
+    <section class="contact-form-section">
+      <!-- Contact Form Start -->
+      <form class="contact-form" id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="담당자분 성함을 입력해 주세요." />
+
+        <label for="brand">Brand</label>
+        <input type="text" id="brand" name="brand" required placeholder="브랜드명을 입력해 주세요." />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="이메일 주소를 입력해 주세요." />
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" placeholder="연락 가능한 전화번호를 입력해주세요." />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="문의 내용을 입력해 주세요."></textarea>
+
+        <button type="submit">Send</button>
+      </form>
+      <!-- Contact Form End -->
+    </section>
+
+    <section class="location-section">
+      <h2>LOCATION</h2>
+      <div class="location-info">
+        <p>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="icon">
+            <path stroke-linecap="round" stroke-linejoin="round" fill="none" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+          </svg>
+          taehyoungking@pewpewstudio.com
+        </p>
+        <p>
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="icon">
+            <path stroke-linecap="round" stroke-linejoin="round" fill="none" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+          </svg>
+          010-9934-2870
+        </p>
+        <p>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="icon">
+            <path stroke-linecap="round" stroke-linejoin="round" fill="none" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" fill="none" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+          </svg>
+          서울시 성동구 광나루로 204 6층
+        </p>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://maps.google.com/maps?q=서울특별시 성동구 광나루로 204 6층&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          width="100%"
+          height="400"
+          frameborder="0"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <ContactCTA />
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        try {
+          const res = await fetch('/api/sendEmail', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+          });
+          const result = await res.json();
+          if (result.success) {
+            alert('메시지가 성공적으로 전송되었습니다.');
+            form.reset();
+          } else {
+            alert('전송 실패: ' + result.error);
+          }
+        } catch (err) {
+          alert('에러 발생: ' + err.message);
+        }
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-form-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    margin: 0 auto;
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem 1.5rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(16px);
+    background-color: var(--form-bg);
+    transition: all 0.3s ease;
+  }
+
+  .contact-form label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 0.2rem;
+  }
+
+  html.theme-light {
+    --form-bg: #f5f5f5;
+    --form-field-bg: #ffffff;
+    --form-field-text: #000000;
+    --form-placeholder: rgba(0, 0, 0, 0.4);
+    --form-button-bg: #000000;
+    --form-button-text: #ffffff;
+  }
+
+  html.theme-dark {
+    --form-bg: #16171d;
+    --form-field-bg: #22232a;
+    --form-field-text: #ffffff;
+    --form-placeholder: rgba(255, 255, 255, 0.4);
+    --form-button-bg: #ffffff;
+    --form-button-text: #000000;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--form-field-bg);
+    color: var(--form-field-text);
+    border: none;
+    padding: 0.7rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder {
+    color: var(--form-placeholder);
+  }
+
+  .contact-form button {
+    background: var(--form-button-bg);
+    color: var(--form-button-text);
+    border: none;
+    padding: 0.9rem 2.2rem;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .contact-form button:hover {
+    background: #a5d1ff;
+  }
+
+  .location-section {
+    text-align: center;
+  }
+
+  .map-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .map-container iframe {
+    width: 100%;
+    height: 900px;
+    border: 0;
+    display: block;
+  }
+
+  .location-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 800px;
+    margin: 1rem auto;
+    padding: 0 1rem;
+    gap: 1rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .location-info p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .location-info .icon {
+    width: 2rem;
+    height: 2rem;
+    stroke: #000000;
+    transition: stroke 0.3s ease;
+  }
+
+  html.theme-dark .location-info .icon {
+    stroke: #ffffff;
+  }
+
+  svg.icon defs {
+    display: block;
+  }
+
+  html.theme-dark .contact-form label {
+    color: #ffffff;
+  }
+
+  html.theme-light .contact-form label {
+    color: #000000;
+  }
+
+  html.theme-light .contact-form input:focus,
+  html.theme-light .contact-form textarea:focus {
+    background: rgba(255,255,255,1);
+  }
+
+  html.theme-light .contact-form button:hover {
+    background: #333333;
+  }
+</style>
+
+<style>
+.back-button.home-button.theme-aware {
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-block;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html.theme-dark .back-button.home-button.theme-aware {
+  background-color: #ffffff;
+  color: #000000;
+}
+</style>

@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="box skills">
+	<div class="stack gap-2 lg:gap-4">
+		<Icon icon="camera" color="var(--accent-regular)" size="2.5rem" gradient />
+		<h2>Photography</h2>
+		<p>브랜드 중심의 콘텐츠 제작<br />
+		광고 및 프로모션 촬영 제작<br />
+		다양한 브랜드 제작 경험</p>
+	</div>
+	<div class="stack gap-2 lg:gap-4">
+		<Icon icon="video" color="var(--accent-regular)" size="2.5rem" gradient />
+		<h2>Videography</h2>
+		<p>시네마 카메라 기반 고화질 촬영<br />
+		컬러그레이딩 및 사운드 연출 대응<br />
+		단독 세트 구성 및 세팅 지원</p>
+	</div>
+	<div class="stack gap-2 lg:gap-4">
+		<Icon icon="building" color="var(--accent-regular)" size="2.5rem" gradient />
+		<h2>Studio Space</h2>
+		<p>성수동 140평 규모 독립형 스튜디오<br />
+		통합형 촬영·편집·연출 공간<br />
+		전문 인력과 장비 상시 운영</p>
+	</div>
+	<div class="stack gap-2 lg:gap-4">
+		<Icon icon="creative" color="var(--accent-regular)" size="2.5rem" gradient />
+		<h2>Creative Edge</h2>
+		<p>1000건 이상 누적 프로젝트 경험<br />
+		기획부터 후반까지 원스톱 제작<br />
+		업종 맞춤 콘텐츠 연출 노하우</p>
+	</div>
+</section>
+
+<style>
+	.box {
+		border: 1px solid var(--gray-800);
+		border-radius: 0.75rem;
+		padding: 1.5rem;
+		background-color: var(--gray-999_40);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.skills {
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+		text-align: start;
+	}
+
+	.stack {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+
+	.skills h2 {
+		font-size: var(--text-lg);
+	}
+
+	.skills p {
+		color: var(--gray-400);
+		white-space: normal;
+		line-height: 1.6;
+	}
+
+	@media (min-width: 50em) {
+		.box {
+			border-radius: 1.5rem;
+			padding: 2.5rem;
+		}
+
+		.skills {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 5rem;
+			text-align: start;
+		}
+
+		.stack {
+			align-items: start;
+			text-align: start;
+		}
+
+		.skills h2 {
+			font-size: var(--text-2xl);
+		}
+	}
+</style>

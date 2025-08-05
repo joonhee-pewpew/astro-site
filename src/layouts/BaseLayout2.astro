@@ -1,0 +1,106 @@
+---
+// Learn about using Astro layouts:
+// https://docs.astro.build/en/core-concepts/layouts/
+
+import Footer from '../components/Footer.astro';
+// Component Imports
+import MainHead from '../components/MainHead.astro';
+import Nav from '../components/Nav.astro';
+
+interface Props {
+	title?: string | undefined;
+	description?: string | undefined;
+}
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<MainHead title={title} description={description} />
+	</head>
+	<body>
+		<div class="stack backgrounds">
+			<Nav />
+			<slot />
+			<Footer />
+		</div>
+		<a href="/assets/cheonssi2.jpg" target="_blank">
+			<img src="/assets/cheonssi.jpg" alt="Cheonssi" class="cookie-avatar" />
+		</a>
+
+		<script>
+			// Add “loaded” class once the document has completely loaded.
+			addEventListener('load', () => document.documentElement.classList.add('loaded'));
+		</script>
+
+		<style>
+			:root {
+				--_placeholder-bg: none;
+				--bg-image-main: none;
+				--bg-image-main-curves: none;
+				--bg-image-subtle-1: none;
+				--bg-image-subtle-2: none;
+				--bg-image-footer: none;
+				--bg-svg-blend-mode: overlay;
+				--bg-blend-mode: darken;
+				--bg-image-aspect-ratio: 2.25;
+				--bg-scale: 1.68;
+				--bg-aspect-ratio: calc(var(--bg-image-aspect-ratio) / var(--bg-scale));
+				--bg-gradient-size: calc(var(--bg-scale) * 100%);
+				--gray-999: #f8f8f4;
+				--primary-color: #DC143C;
+			}
+
+			:root.theme-dark {
+				--bg-image-main: none;
+				--bg-image-main-curves: none;
+				--bg-svg-blend-mode: darken;
+				--bg-blend-mode: lighten;
+			}
+
+			/* These backgrounds are displayed below the fold, so we lazy load them
+			   once the `.loaded` class has been set.  */
+			:root.loaded {
+				--bg-image-subtle-1: none;
+				--bg-image-subtle-2: none;
+				--bg-image-footer: none;
+			}
+			:root.loaded.theme-dark {
+				--bg-image-subtle-1: none;
+				--bg-image-subtle-2: none;
+				--bg-image-footer: none;
+			}
+
+			.backgrounds {
+				min-height: 100%;
+				isolation: isolate;
+				background-color: var(--gray-999);
+			}
+			@media (forced-colors: active) {
+				/* Deactivate custom backgrounds for high contrast users. */
+				.backgrounds {
+					background: none;
+					background-blend-mode: none;
+					--bg-gradient-size: none;
+				}
+			}
+			.cookie-avatar {
+				position: fixed;
+				bottom: 20px;
+				right: 20px;
+				width: 12px;
+				height: 12px;
+				border-radius: 6px;
+				object-fit: cover;
+				box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+				transition: transform 0.3s ease;
+				z-index: 9999;
+			}
+
+			.cookie-avatar:hover {
+				transform: scale(1.2) rotate(5deg);
+			}
+		</style>
+	</body>
+</html>

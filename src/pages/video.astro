@@ -1,0 +1,212 @@
+---
+import ContactCTA from '../components/ContactCTA.astro';
+import Hero from '../components/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout2.astro';
+import videoUrls from '../data/videoUrls.json';
+
+const filmImages = Array.from({ length: 6 }, (_, i) => `/assets/Video/Film/Film00${i + 1}.jpg`);
+const shortImages = Array.from({ length: 6 }, (_, i) => `/assets/Video/Short/Short00${i + 1}.jpg`);
+---
+
+<BaseLayout title="Video Portfolio | PEWPEW" description="Our film and short-form works">
+  <div class="stack gap-20">
+    <main class="wrapper stack gap-16">
+      <Hero title="Video Portfolio" align="center" />
+      <div class="back-button-wrapper extra-margin-bottom">
+        <a href="/" class="back-button home-button theme-aware">Home</a>
+      </div>
+      <section>
+        <div class="centered-section">
+          <h2>Film</h2>
+        </div>
+        <div class="video-section-container">
+          <ul class="video-grid">
+            {videoUrls.film.slice(0, 9).map((url, i) => (
+              <li>
+                <div class="video-placeholder">
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    src={url}
+                    title={`Film Video ${i + 1}`}
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="lets-see-wrapper tighter">
+          <a href="/video/film" class="lets-see-button">Let’s see PEWPEW Film →</a>
+        </div>
+      </section>
+      <section class="shorts-section">
+        <div class="centered-section">
+          <h2>Shorts</h2>
+        </div>
+        <div class="video-section-container">
+          <ul class="shorts-grid">
+            {videoUrls.shorts.slice(0, 8).map((url, i) => (
+              <li>
+                <div class="vertical-video-placeholder">
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    src={url}
+                    title={`Short Video ${i + 1}`}
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="lets-see-wrapper tighter">
+          <a href="/video/shorts" class="lets-see-button">Let’s see PEWPEW Shorts →</a>
+        </div>
+      </section>
+    </main>
+    <ContactCTA />
+  </div>
+  <style>
+    .centered-section {
+      text-align: center;
+    }
+
+    .video-section-container {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 0 1rem;
+      box-sizing: border-box;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      list-style: none;
+      padding: 0;
+      margin: 2rem auto;
+      max-width: 1440px;
+      width: 100%;
+    }
+
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      list-style: none;
+      padding: 0;
+      margin: 2rem auto;
+      max-width: 1440px;
+      width: 100%;
+    }
+
+    .video-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .vertical-video-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background-color: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .back-button-wrapper {
+      text-align: center;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .back-button.home-button.theme-aware {
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-size: 1rem;
+      font-weight: 600;
+      display: inline-block;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    html.theme-dark .back-button.home-button.theme-aware {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .back-button:hover {
+      transform: scale(1.05);
+    }
+
+    .extra-margin-bottom {
+      margin-bottom: 5rem;
+    }
+
+    .shorts-section {
+      margin-top: 6rem;
+    }
+
+    .lets-see-wrapper {
+      text-align: center;
+      margin-top: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .lets-see-wrapper.tighter {
+      margin-top: 2rem;
+    }
+
+    :root {
+      --button-bg: #000000;
+      --button-text: #ffffff;
+    }
+
+    html.theme-dark {
+      --button-bg: #ffffff;
+      --button-text: #000000;
+    }
+
+    .lets-see-button {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: bold;
+      font-size: 1rem;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      background-color: var(--button-bg);
+      color: var(--button-text);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .lets-see-button:hover {
+      transform: scale(1.05);
+    }
+
+    
+
+    @media (max-width: 768px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+      .shorts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</BaseLayout>

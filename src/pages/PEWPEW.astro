@@ -1,0 +1,684 @@
+---
+import ContactCTA from '../components/ContactCTA.astro';
+import BaseLayout from '../layouts/BaseLayout2.astro';
+import GeneratedClientLogos from '../components/GeneratedClientLogos.astro';
+---
+
+<BaseLayout title="PEWPEW 소개" description="PEWPEW 스튜디오 소개 페이지입니다.">
+  <svg width="0" height="0">
+    <defs>
+      <linearGradient id="feature-gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#7c3aed" />
+        <stop offset="100%" stop-color="#0ea5e9" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <main class="wrapper about">
+    <section class="intro">
+      <h1 class="hero-title">PEWPEW STUDIO</h1>
+      <p class="hero-description">
+        피우피우 스튜디오는 사진과 영상,<br />
+        브랜드에 최적화된 크리에이티브 콘텐츠를 통해<br />
+        브랜드의 가치를 시각적으로 구현하는 스튜디오입니다.
+      </p>
+      <p class="hero-description">
+        감각적인 구성과 직관적인 전달력으로,<br />
+        소비자와 시청자의 시선을 사로잡고<br />
+        브랜드의 가치를 명확하게 전달하고자 합니다.
+      </p>
+      <div class="hero-image-box">
+        <div class="hero-video-wrapper">
+          <video autoplay muted loop class="hero-video" poster="/assets/introduce/poster.jpg">
+            <source src="/assets/introduce/pewpewvideo.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+  <style>
+    .hero-video-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      background-color: #111;
+      border: none;
+      border-radius: 0.75rem;
+      margin: 2rem auto;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0.75rem;
+      display: block;
+    }
+  </style>
+    </section>
+
+    <section class="mission mission-grid">
+      <div class="mission-text">
+        <h2 class="mission-heading">
+          미션과 비전<br />
+          <span class="mission-subheading">Mission & Vision</span>
+        </h2>
+        <p>
+          PEWPEW는 단순히 예쁜 영상을 만드는 데에 그치지 않습니다.<br />
+          우리는 브랜드의 본질을 이해하고, 그 안에 담긴 철학과 메시지를<br />
+          영상과 사진에 정확히 전달하는 것을 목표로 합니다.
+        </p>
+        <strong class="bullet-heading">MISSION</strong>
+        <ul>
+          <li>브랜드의 가치를 사진과 영상으로 구현.</li>
+          <li>소비자와 감성적으로 연결되는 콘텐츠 제작.</li>
+        </ul>
+        <strong class="bullet-heading">VISION</strong>
+        <ul>
+          <li>대한민국을 대표하는 브랜디드 콘텐츠 스튜디오로 성장.</li>
+          <li>다양한 글로벌 브랜드와의 협업.</li>
+        </ul>
+      </div>
+      <div class="mission-image">
+        <div class="mission-image-grid">
+          <img src="/assets/introduce/pewpewimage1.jpg" alt="Mission Image 1" />
+          <img src="/assets/introduce/pewpewimage2.jpg" alt="Mission Image 2" />
+          <img src="/assets/introduce/pewpewimage3.jpg" alt="Mission Image 3" />
+          <img src="/assets/introduce/pewpewimage4.jpg" alt="Mission Image 4" />
+        </div>
+      </div>
+    </section>
+
+    <section class="gear">
+      <div class="gear-inner">
+        <h2 class="gear-heading">
+          보유 장비 및 테크 스택<br />
+          <span class="gear-subheading">Gear & Technical Setup</span>
+        </h2>
+        <div class="gear-text">
+          <ul class="gear-list">
+            <li>✅ 성수동 140평 규모의 호리존 스튜디오 보유</li>
+            <li>✅ RED V-Raptor X (8K 촬영 지원, RAW 출력)</li>
+            <li>✅ Sony FX6 (출장, 실내외 보조 촬영용)</li>
+            <li>✅ 시네마 렌즈군 및 GM2 렌즈군</li>
+            <li>✅ 미니집, 모션 슬라이더, 시네마 라이트 풀세트</li>
+            <li>✅ 스튜디오 서버 보유 및 10gbps 내부 망 구축</li>
+          </ul>
+        </div>
+        <div class="gear-image-grid">
+          <img src="/assets/introduce/studio1.jpg" alt="Studio Image 1" />
+          <img src="/assets/introduce/studio2.jpg" alt="Studio Image 2" />
+          <img src="/assets/introduce/studio3.jpg" alt="Studio Image 3" />
+          <img src="/assets/introduce/studio4.jpg" alt="Studio Image 4" />
+          <img src="/assets/introduce/studio5.jpg" alt="Studio Image 5" />
+          <img src="/assets/introduce/studio6.jpg" alt="Studio Image 6" />
+          <img src="/assets/introduce/studio7.jpg" alt="Studio Image 7" />
+          <img src="/assets/introduce/studio8.jpg" alt="Studio Image 8" />
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <h2 class="process-heading">프로세스<br /><span class="process-subheading">Workflows</span></h2>
+      <div class="process-feature-box">
+        <div class="feature">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 2.4rem; height: 2.4rem;" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+            </svg>
+          </div>
+          <h3 class="feature-title">기획</h3>
+          <p>브랜드의 목표/톤 분석, 콘텐츠 기획</p>
+          <p>기획안 및 스토리보드 제작</p>
+          <p>소품 및 세트 준비</p>
+        </div>
+        <div class="arrow"></div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 2.4rem; height: 2.4rem;" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
+            </svg>
+          </div>
+          <h3 class="feature-title">촬영</h3>
+          <p>시네마 카메라 8K 촬영</p>
+          <p>현장 가편집 및 색보정</p>
+          <p>촬영본 실시간 스트리밍</p>
+        </div>
+        <div class="arrow"></div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" style="width: 2.4rem; height: 2.4rem;" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" />
+            </svg>
+          </div>
+          <h3 class="feature-title">후반 편집</h3>
+          <p>편집, 컬러그레이딩, VFX</p>
+          <p>모션 및 타이포그래픽 제작</p>
+          <p>원본 및 제작 파일 백업</p>
+        </div>
+      </div>
+    </section>
+  <style>
+    .process-heading {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .process-subheading {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+      color: var(--gray-300);
+      text-align: center;
+    }
+    .arrow {
+      width: 2.4rem;
+      height: 2.4rem;
+      background-color: var(--process-border-color);
+      -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke=%22currentColor%22><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" /></svg>');
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      -webkit-mask-size: contain;
+      mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke=%22currentColor%22><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" /></svg>');
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+      display: inline-block;
+      transform: rotate(0deg); /* horizontal right (→) for desktop */
+    }
+
+    @media (max-width: 767px) {
+      .arrow {
+        transform: rotate(90deg); /* vertical down (↓) for mobile */
+      }
+    }
+
+    /* @media (max-width: 767px) {
+      .arrow::after {
+        content: "↓";
+      }
+      .arrow::before {
+        content: "";
+      }
+    }
+
+    @media (min-width: 768px) {
+      .arrow::after {
+        content: "→";
+      }
+    } */
+  </style>
+
+    <section class="clients">
+      <h2 class="clients-heading">
+        협업 브랜드<br />
+        <span class="clients-subheading">Client &amp; Partners</span>
+      </h2>
+      <div class="client-logos">
+        <GeneratedClientLogos />
+      </div>
+    </section>
+  </main>
+
+  <style>
+    /* .process-grid, .process-card removed or commented out */
+    /* .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .process-card {
+      border: 2px dashed var(--gray-600);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      background-color: #0d0d0d;
+      text-align: center;
+    } */
+
+    .process-feature-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      border: 4px solid var(--process-border-color);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      background-color: transparent;
+      margin-top: 2rem;
+    }
+
+    .feature {
+      flex: 1 1 200px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .feature-icon svg {
+      width: 2.4rem;
+      height: 2.4rem;
+      stroke: var(--process-border-color);
+    }
+
+    .feature-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 767px) {
+      .process-feature-box {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    .about {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, 1200px) 1fr;
+      padding: 4rem 1rem;
+      row-gap: 6rem;
+      /* Increase base font size for readability */
+      font-size: 1.125rem;
+    }
+    .about > section {
+      grid-column: 2;
+      padding: 2rem 0;
+      text-align: left;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .hero-description {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: var(--gray-200);
+      text-align: center;
+    }
+
+    section {
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    .intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .gear li, .mission li {
+      list-style: none;
+      position: relative;
+      padding-left: 0.25em;
+    }
+
+    /* .gear li::before, .mission li::before {
+      content: '•';
+      position: absolute;
+      left: -0.5em;
+      color: var(--accent);
+    } */
+
+    /* Increase font size for mission, gear, and process lists for better readability */
+    .mission p,
+    .mission li,
+    .gear li,
+    .process ol li {
+      font-size: 1.125rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--gray-100);
+      text-align: center;
+    }
+
+    .mission-heading {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: left;
+    }
+
+    .mission-subheading {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-top: 0.25rem;
+      text-align: left;
+    }
+
+    .gear-heading {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .gear-subheading {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-top: 0.25rem;
+      text-align: center;
+      color: var(--gray-300);
+      letter-spacing: 0.01em;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+
+    .contact-cta {
+      margin-top: 4rem;
+      padding: 2.5rem 1.5rem;
+      border-radius: 1.25rem;
+      text-align: center;
+    }
+    .gradient-border-box {
+      border: 2px solid transparent;
+      background: linear-gradient(var(--background), var(--background)) padding-box,
+                  linear-gradient(90deg, var(--accent), var(--accent-secondary)) border-box;
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 32px 0 rgba(0,0,0,0.08);
+    }
+    .contact-cta-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .contact-cta-text h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--gray-100);
+      line-height: 1.15;
+    }
+    .contact-cta-action {
+      margin-top: 0.5rem;
+    }
+    .button.gradient-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.75rem 1.75rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      color: #fff;
+      border: none;
+      text-decoration: none;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px 0 rgba(0,0,0,0.08);
+    }
+    .button.gradient-button:hover {
+      filter: brightness(1.07);
+    }
+    .icon {
+      display: inline-block;
+      vertical-align: middle;
+      stroke: currentColor;
+    }
+
+    /* .hero-image {
+      margin-top: 2rem;
+    } */
+
+    .hero-image-box {
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+    .hero-image-preview {
+      max-width: 1200px;
+      width: 100%;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .hero-image-caption {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--gray-300);
+      font-style: italic;
+    }
+
+    .hero-image-placeholder {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      min-height: 675px;
+      background-color: #111;
+      border: none;
+      border-radius: 0.75rem;
+      margin: 2rem auto;
+    }
+
+    .mission-video, .gear-grid, .process-diagram, .client-logos {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-style: italic;
+      opacity: 0.85;
+    }
+    .mission-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .mission-text {
+      flex: 1 1 55%;
+      min-width: 300px;
+      text-align: left;
+      display: block;
+      margin: 0 auto 0 0;
+    }
+
+    .mission-image {
+      flex: 1 1 40%;
+      min-width: 280px;
+      text-align: center;
+    }
+
+    .mission-image img {
+      max-width: 100%;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .mission-text p {
+      margin-bottom: 1.5rem;
+    }
+    .mission-text ul {
+      margin-bottom: 1.5rem;
+    }
+    /* .custom-bullet {
+      padding-left: 0.25em;
+      margin-bottom: 0.5rem;
+    } */
+    .bullet-heading {
+      font-size: 1.375rem;
+      color: var(--gray-100);
+    }
+
+    .mission-image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      max-width: 100%;
+    }
+
+    .mission-image-placeholder {
+      aspect-ratio: 4 / 5;
+      background-color: #111;
+      border: none;
+      border-radius: 0.5rem;
+      min-height: 240px;
+      width: 100%;
+    }
+    .gear-text {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .gear-image-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 767px) {
+      .gear-image-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    .gear-image-placeholder {
+      aspect-ratio: 3 / 4;
+      background-color: #111;
+      border: none;
+      border-radius: 0.5rem;
+      min-height: 320px;
+      width: 100%;
+    }
+    .gear-image-grid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .gear-image-grid img:hover {
+      transform: scale(1.05);
+    }
+    .gear-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    @media (max-width: 767px) {
+      .gear-inner {
+        max-width: 100% !important;
+        padding: 0 1rem;
+      }
+    }
+
+    .gear-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto;
+      display: inline-block;
+      text-align: left;
+    }
+
+    .gear-list li::before {
+      content: none;
+    }
+
+    .text-left {
+      text-align: left !important;
+    }
+
+    /* Remove any .gear .mission-heading or .gear .mission-subheading overrides if present */
+
+    @media (max-width: 767px) {
+      .mission-heading,
+      .mission-subheading,
+      .mission-text {
+        text-align: center;
+      }
+
+      .about {
+        display: block;
+        padding: 2rem 1rem;
+      }
+
+      .about > section {
+        padding: 2rem 0;
+        text-align: center;
+      }
+    }
+
+  </style>
+  <style>
+    .process-list {
+      text-align: center;
+      list-style-position: inside;
+      padding-left: 0;
+    }
+
+    .process-list li {
+      text-align: center;
+    }
+  </style>
+  <style>
+    .clients-heading {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .clients-subheading {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+      color: var(--gray-300);
+      text-align: center;
+    }
+  </style>
+  <ContactCTA />
+</BaseLayout>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const images = document.querySelectorAll('.gear-image-grid img');
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        const modal = document.createElement('div');
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100vw';
+        modal.style.height = '100vh';
+        modal.style.background = 'rgba(0,0,0,0.9)';
+        modal.style.display = 'flex';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        modal.style.zIndex = '1000';
+        modal.innerHTML = `
+          <img src="${img.src}" style="max-width:90vw; max-height:90vh; border-radius: 1rem;" />
+        `;
+        modal.addEventListener('click', () => document.body.removeChild(modal));
+        document.body.appendChild(modal);
+      });
+    });
+  });
+</script>

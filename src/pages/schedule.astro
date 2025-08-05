@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/BaseLayout2.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+
+<style>
+.back-button.home-button.theme-aware {
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-block;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html.theme-dark .back-button.home-button.theme-aware {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.schedule-heading {
+  font-size: 3.5rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: #000000;
+}
+
+html.theme-dark .schedule-heading {
+  color: #ffffff;
+}
+</style>
+
+<Layout style="padding-bottom: 4rem;">
+  <div style="padding: 2rem 1rem; text-align: center;">
+    <a href="/" class="back-button home-button theme-aware">Home</a>
+  </div>
+  <section style="padding: 2rem 1rem 4rem 1rem; text-align: center; background-color: transparent;">
+    <h1 class="schedule-heading">Schedule</h1>
+    <div style="background: white; padding: 2rem; border-radius: 1rem; max-width: 960px; margin: 0 auto;">
+      <iframe 
+        src="https://calendar.worksmobile.com/publicCalendar?publishedKey=5c9b2a5ae43b2f4cb93833c15d9815fab9a48eeba23b105330088cc78578cf9167277067f92b3655d32f15333bac3f7030b4ec86eb15dc38&amp;rd=300114474&amp;rl=24101" 
+        width="100%" 
+        height="1000" 
+        frameborder="0" 
+        style="border: none; display: block;">
+      </iframe>
+    </div>
+  </section>
+  <ContactCTA />
+</Layout>

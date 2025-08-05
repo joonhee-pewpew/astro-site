@@ -1,0 +1,32 @@
+{
+  "name": "zapping-zenith",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "predev": "node scripts/generateClientLogos.cjs || true",
+    "generate": "node scripts/generateClientLogos.cjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/generateClientLogos.cjs || true",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.3.3",
+    "@astrojs/vercel": "^8.2.5",
+    "@sveltejs/adapter-static": "^3.0.8",
+    "@tailwindcss/vite": "^4.1.11",
+    "dotenv": "^17.2.1",
+    "ical.js": "^2.2.0",
+    "nodemailer": "^7.0.5"
+  },
+  "devDependencies": {
+    "astro": "^5.12.8",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.11"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

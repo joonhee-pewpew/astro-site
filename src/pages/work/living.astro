@@ -1,0 +1,199 @@
+---
+import fs from 'fs';
+import path from 'path';
+import BaseLayout from '../../layouts/BaseLayout2.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+
+// 최대 100개까지 시도해보도록 구성
+const maxImages = 100;
+const basePath = '/assets/photogallery/livinggallery/';
+const directoryPath = path.join(process.cwd(), 'public', ...basePath.split('/'));
+const files = fs.readdirSync(directoryPath)
+  .filter(file => file.toLowerCase().endsWith('.jpg'))
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+const productImages = files.slice(0, maxImages).map(file => basePath + file);
+---
+
+<BaseLayout title="Product Gallery | PEWPEW Studio" description="Product Gallery">
+  <main class="wrapper stack gap-20">
+    <h1 style="text-align: center;">Living Photo Portfolio</h1>
+    <div style="text-align: center; margin-bottom: 1.5rem;">
+      <a href="/work" class="back-button">← Back</a>
+    </div>
+    <div class="gallery-wrapper">
+      <ul class="grid-photos">
+        {productImages.map((src, i) => (
+          <li>
+            <div class="image-container">
+              <img src={`/${src.replace(/^\//, '')}`} alt={`Product ${i + 1}`} loading="lazy" />
+              <span class="hover-popup">View</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const galleryItems = document.querySelectorAll('.grid-photos img');
+          const modal = document.getElementById('imageModal');
+          const modalImg = document.getElementById('modalImage');
+          const closeBtn = modal.querySelector('.close');
+
+          galleryItems.forEach(img => {
+            img.addEventListener('click', () => {
+              modal.style.display = 'flex';
+              modalImg.src = img.src;
+            });
+          });
+
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target === closeBtn) {
+              modal.style.display = 'none';
+              modalImg.src = '';
+            }
+          });
+        });
+      </script>
+      <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage" />
+      </div>
+    </div>
+  </main>
+<ContactCTA />
+</BaseLayout>
+
+<style>
+  :root {
+    --button-bg: #000000;
+    --button-text: #ffffff;
+  }
+
+  html.theme-dark {
+    --button-bg: #ffffff;
+    --button-text: #000000;
+  }
+</style>
+
+<style>
+  .grid-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 1800px;
+  }
+
+  @media (max-width: 1024px) {
+    .grid-photos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grid-photos {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Enforce 4:5 aspect ratio with 800x1000px thumbnail scaling */
+  .grid-photos img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+    max-height: 1000px;
+  }
+</style>
+<style>
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    padding: 1rem;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    margin: auto;
+    display: block;
+    border-radius: 8px;
+  }
+
+  .close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .close:hover {
+    color: #ccc;
+  }
+</style>
+<style>
+  .back-button {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: bold;
+    font-size: 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+
+  .back-button:hover {
+    transform: scale(1.05);
+  }
+</style>
+<style>
+  .image-container {
+    position: relative;
+  }
+
+  .image-container:hover img {
+    filter: brightness(0.6);
+    transition: filter 0.3s ease;
+  }
+
+  .hover-popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: bold;
+    font-size: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    transition: opacity 0.3s ease;
+  }
+
+  .image-container:hover .hover-popup {
+    opacity: 1;
+  }
+</style>
